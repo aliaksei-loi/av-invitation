@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 
 import { chime } from '@/lib/chime'
-import { elapsedSince } from '@/lib/elapsed'
+import { elapsedSince, yearsSince } from '@/lib/elapsed'
 import type { Milestone } from '@/lib/milestones'
 import { useNow } from '@/lib/use-now'
 
@@ -19,9 +19,9 @@ const sinceFormat = new Intl.DateTimeFormat('en-GB', {
 
 const two = (value: number) => String(value).padStart(2, '0')
 
-const units = ['days', 'weeks'] as const
+const units = ['days', 'weeks', 'years'] as const
 
-const pitch = { days: 659.25, weeks: 880 }
+const pitch = { days: 659.25, weeks: 880, years: 1108.73 }
 
 type Unit = (typeof units)[number]
 
@@ -41,6 +41,18 @@ function Timer({ milestone, now, unit }: TimerProps) {
         now ?? start.getTime()
     )
     const weeks = Math.floor(days / 7)
+    const sinceAnniversary = yearsSince(start, new Date(now ?? start.getTime()))
+    const lead: Record<Unit, [number, string][]> = {
+        days: [[days, plural(days, 'day')]],
+        weeks: [
+            [weeks, plural(weeks, 'week')],
+            [days % 7, 'd'],
+        ],
+        years: [
+            [sinceAnniversary.years, plural(sinceAnniversary.years, 'year')],
+            [sinceAnniversary.days, 'd'],
+        ],
+    }
 
     return (
         <li className={styles.row}>
@@ -54,33 +66,16 @@ function Timer({ milestone, now, unit }: TimerProps) {
                 </p>
             </div>
             <p className={styles.counter} data-ready={now !== null}>
-                {unit === 'days' ? (
-                    <span
-                        key="days"
-                        className={`${styles.group} ${styles.swap}`}
-                    >
-                        <span className={styles.value}>
-                            {days.toLocaleString('en-US')}
-                        </span>
-                        <span className={styles.unit}>
-                            {plural(days, 'day')}
-                        </span>
-                    </span>
-                ) : (
-                    <span
-                        key="weeks"
-                        className={`${styles.group} ${styles.swap}`}
-                    >
-                        <span className={styles.value}>
-                            {weeks.toLocaleString('en-US')}
-                        </span>
-                        <span className={styles.unit}>
-                            {plural(weeks, 'week')}
-                        </span>
-                        <span className={styles.value}>{days % 7}</span>
-                        <span className={styles.unit}>d</span>
-                    </span>
-                )}
+                <span key={unit} className={`${styles.group} ${styles.swap}`}>
+                    {lead[unit].map(([value, label]) => (
+                        <Fragment key={label}>
+                            <span className={styles.value}>
+                                {value.toLocaleString('en-US')}
+                            </span>
+                            <span className={styles.unit}>{label}</span>
+                        </Fragment>
+                    ))}
+                </span>
                 <span className={styles.group}>
                     <span className={styles.value}>{two(hours)}</span>
                     <span className={styles.unit}>h</span>
