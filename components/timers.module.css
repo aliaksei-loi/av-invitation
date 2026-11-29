@@ -1,3 +1,55 @@
+.toggle {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    animation: rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s both;
+}
+
+.toggle::before {
+    content: '';
+    position: absolute;
+    inset: 0.25rem auto 0.25rem 0.25rem;
+    width: calc((100% - 0.5rem) / 3);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 10%, transparent);
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.toggle[data-unit='weeks']::before {
+    transform: translateX(100%);
+}
+
+.toggle[data-unit='years']::before {
+    transform: translateX(200%);
+}
+
+.option {
+    position: relative;
+    padding: 0.4rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.option[aria-pressed='true'] {
+    color: var(--ink);
+}
+
+.option:focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 2px;
+}
+
 .list {
     list-style: none;
     width: min(100%, 60rem);
@@ -66,6 +118,10 @@
     white-space: nowrap;
 }
 
+.swap {
+    animation: swap 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 .value {
     font-size: 3rem;
     font-weight: 300;
@@ -93,6 +149,20 @@
     to {
         opacity: 1;
         transform: none;
+    }
+}
+
+@keyframes swap {
+    from {
+        opacity: 0;
+        transform: translateY(0.4em);
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+        filter: none;
     }
 }
 
@@ -124,11 +194,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .row {
+    .row,
+    .toggle,
+    .swap {
         animation: none;
     }
 
-    .counter {
+    .counter,
+    .option,
+    .toggle::before {
         transition: none;
     }
 }

@@ -1,6 +1,9 @@
 'use client'
 
-import { elapsedSince } from '@/lib/elapsed'
+import { Fragment, useState } from 'react'
+
+import { chime } from '@/lib/chime'
+import { elapsedSince, yearsSince } from '@/lib/elapsed'
 import type { Milestone } from '@/lib/milestones'
 import { useNow } from '@/lib/use-now'
 
@@ -16,17 +19,40 @@ const sinceFormat = new Intl.DateTimeFormat('en-GB', {
 
 const two = (value: number) => String(value).padStart(2, '0')
 
+const units = ['days', 'weeks', 'years'] as const
+
+const pitch = { days: 659.25, weeks: 880, years: 1108.73 }
+
+type Unit = (typeof units)[number]
+
+const plural = (value: number, word: string) =>
+    value === 1 ? word : `${word}s`
+
 type TimerProps = {
     milestone: Milestone
     now: number | null
+    unit: Unit
 }
 
-function Timer({ milestone, now }: TimerProps) {
+function Timer({ milestone, now, unit }: TimerProps) {
     const start = new Date(milestone.since)
     const { days, hours, minutes } = elapsedSince(
         start.getTime(),
         now ?? start.getTime()
     )
+    const weeks = Math.floor(days / 7)
+    const sinceAnniversary = yearsSince(start, new Date(now ?? start.getTime()))
+    const lead: Record<Unit, [number, string][]> = {
+        days: [[days, plural(days, 'day')]],
+        weeks: [
+            [weeks, plural(weeks, 'week')],
+            [days % 7, 'd'],
+        ],
+        years: [
+            [sinceAnniversary.years, plural(sinceAnniversary.years, 'year')],
+            [sinceAnniversary.days, 'd'],
+        ],
+    }
 
     return (
         <li className={styles.row}>
@@ -40,13 +66,15 @@ function Timer({ milestone, now }: TimerProps) {
                 </p>
             </div>
             <p className={styles.counter} data-ready={now !== null}>
-                <span className={styles.group}>
-                    <span className={styles.value}>
-                        {days.toLocaleString('en-US')}
-                    </span>
-                    <span className={styles.unit}>
-                        {days === 1 ? 'day' : 'days'}
-                    </span>
+                <span key={unit} className={`${styles.group} ${styles.swap}`}>
+                    {lead[unit].map(([value, label]) => (
+                        <Fragment key={label}>
+                            <span className={styles.value}>
+                                {value.toLocaleString('en-US')}
+                            </span>
+                            <span className={styles.unit}>{label}</span>
+                        </Fragment>
+                    ))}
                 </span>
                 <span className={styles.group}>
                     <span className={styles.value}>{two(hours)}</span>
@@ -65,12 +93,42 @@ type TimersProps = {
 
 export function Timers({ milestones }: TimersProps) {
     const now = useNow()
+    const [unit, setUnit] = useState<Unit>('days')
 
     return (
-        <ul className={styles.list}>
-            {milestones.map((milestone) => (
-                <Timer key={milestone.since} milestone={milestone} now={now} />
-            ))}
-        </ul>
+        <>
+            <div
+                className={styles.toggle}
+                data-unit={unit}
+                role="group"
+                aria-label="Count in"
+            >
+                {units.map((option) => (
+                    <button
+                        key={option}
+                        type="button"
+                        className={styles.option}
+                        aria-pressed={unit === option}
+                        onClick={() => {
+                            if (option === unit) return
+                            setUnit(option)
+                            chime(pitch[option])
+                        }}
+                    >
+                        {option}
+                    </button>
+                ))}
+            </div>
+            <ul className={styles.list}>
+                {milestones.map((milestone) => (
+                    <Timer
+                        key={milestone.since}
+                        milestone={milestone}
+                        now={now}
+                        unit={unit}
+                    />
+                ))}
+            </ul>
+        </>
     )
 }

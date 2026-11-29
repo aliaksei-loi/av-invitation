@@ -9,6 +9,24 @@ export type Elapsed = {
     minutes: number
 }
 
+export function yearsSince(start: Date, now: Date) {
+    let years = now.getFullYear() - start.getFullYear()
+    const anniversary = new Date(start)
+    anniversary.setFullYear(start.getFullYear() + years)
+    if (anniversary > now) {
+        years -= 1
+        anniversary.setFullYear(start.getFullYear() + years)
+    }
+
+    return {
+        years: Math.max(0, years),
+        days: Math.max(
+            0,
+            Math.floor((now.getTime() - anniversary.getTime()) / DAY)
+        ),
+    }
+}
+
 export function elapsedSince(start: number, now: number): Elapsed {
     const ms = Math.max(0, now - start)
 
