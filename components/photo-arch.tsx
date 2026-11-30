@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
 import { photos } from '@/lib/photos'
@@ -50,26 +51,35 @@ export function PhotoArch() {
         )
 
     return (
-        <div className={styles.arch} aria-hidden="true">
-            <div className={styles.window}>
-                {frames.map((frame) => {
-                    const photo = photos[frame.photo]
+        <div className={styles.figure}>
+            <Link
+                href={`/gallery?photo=${photos[current.photo].id}`}
+                className={styles.arch}
+                aria-label="Open this photo in the gallery"
+            >
+                <div className={styles.window}>
+                    {frames.map((frame) => {
+                        const photo = photos[frame.photo]
 
-                    return (
-                        <Image
-                            key={frame.photo}
-                            className={styles.photo}
-                            data-loaded={frame.loaded}
-                            src={photo.src}
-                            alt=""
-                            fill
-                            loading="eager"
-                            sizes="(min-width: 1024px) 30rem, 64vw"
-                            onLoad={() => markLoaded(frame.photo)}
-                        />
-                    )
-                })}
-            </div>
+                        return (
+                            <Image
+                                key={frame.photo}
+                                className={styles.photo}
+                                data-loaded={frame.loaded}
+                                src={photo.src}
+                                alt=""
+                                fill
+                                loading="eager"
+                                sizes="(min-width: 1024px) 30rem, 64vw"
+                                onLoad={() => markLoaded(frame.photo)}
+                            />
+                        )
+                    })}
+                </div>
+            </Link>
+            <Link href="/gallery" className={styles.all}>
+                All {photos.length} photos
+            </Link>
         </div>
     )
 }

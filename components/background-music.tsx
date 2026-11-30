@@ -1,13 +1,14 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
 import { pauseMusic, playMusic } from '@/lib/background-music'
+import { setMusicMuted, useMusicMuted } from '@/lib/music-preference'
 
 import styles from './background-music.module.css'
 
 export function BackgroundMusic() {
-    const [muted, setMuted] = useState(false)
+    const muted = useMusicMuted()
 
     useEffect(() => {
         if (muted) {
@@ -35,7 +36,7 @@ export function BackgroundMusic() {
             onClick={(event) => {
                 event.stopPropagation()
                 if (muted) playMusic()
-                setMuted(!muted)
+                setMusicMuted(!muted)
             }}
         >
             <svg viewBox="0 0 24 24" aria-hidden="true">

@@ -1,9 +1,36 @@
+.figure {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    animation: rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 .arch {
     position: relative;
-    flex: none;
+    display: block;
     width: min(64vw, 20rem);
     aspect-ratio: 2 / 3;
-    animation: rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    color: inherit;
+}
+
+.arch:focus-visible,
+.all:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 6px;
+}
+
+.all {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.3em;
+    transition: color 0.3s ease;
+}
+
+.all:hover {
+    color: var(--ink);
 }
 
 .arch::before {
@@ -66,12 +93,12 @@
 @media (min-width: 1024px) {
     .arch {
         width: auto;
-        height: min(76vh, 44rem);
+        height: min(70vh, 42rem);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .arch {
+    .figure {
         animation: none;
     }
 

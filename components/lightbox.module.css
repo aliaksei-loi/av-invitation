@@ -1,0 +1,202 @@
+.lightbox {
+    --night: #211d25;
+    --moon: #f3eef5;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--night);
+    color: var(--moon);
+    font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.lightbox[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.lightbox::backdrop {
+    background: transparent;
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem clamp(0.75rem, 3vw, 1.5rem);
+}
+
+.counter {
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: color-mix(in srgb, var(--moon) 70%, transparent);
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action,
+.arrow {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid color-mix(in srgb, var(--moon) 18%, transparent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--moon);
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.action:hover,
+.arrow:hover,
+.action[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--moon) 12%, transparent);
+}
+
+.action:focus-visible,
+.arrow:focus-visible,
+.thumb:focus-visible {
+    outline: 2px solid var(--moon);
+    outline-offset: 2px;
+}
+
+.action svg,
+.arrow svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 0.25rem clamp(0.75rem, 7vw, 6rem);
+    container-type: size;
+    touch-action: pan-y pinch-zoom;
+}
+
+.frame {
+    position: relative;
+    width: min(100cqw, calc(100cqh * var(--ratio)));
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--moon) 6%, transparent);
+    view-transition-name: photo;
+}
+
+.frame img {
+    object-fit: cover;
+}
+
+.full {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.full[data-loaded='true'] {
+    opacity: 1;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    width: 3rem;
+    height: 3rem;
+    translate: 0 -50%;
+}
+
+.previous {
+    left: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.next {
+    right: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.note {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    translate: -50% 0;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--moon);
+    color: var(--night);
+    font-size: 0.9rem;
+}
+
+.strip {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding: 0.75rem clamp(0.75rem, 3vw, 1.5rem) 1.1rem;
+    scrollbar-width: none;
+}
+
+.thumb {
+    position: relative;
+    flex: none;
+    height: 3.5rem;
+    aspect-ratio: var(--ratio);
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--moon) 6%, transparent);
+    opacity: 0.45;
+    cursor: pointer;
+    transition: opacity 0.25s ease;
+}
+
+.thumb:hover,
+.thumb[aria-current='true'] {
+    opacity: 1;
+}
+
+.thumb[aria-current='true'] {
+    outline: 1.5px solid var(--moon);
+    outline-offset: 2px;
+}
+
+.thumb img {
+    object-fit: cover;
+}
+
+@media (max-width: 640px) {
+    .arrow {
+        display: none;
+    }
+
+    .stage {
+        padding-inline: 0.5rem;
+    }
+
+    .thumb {
+        height: 2.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .full,
+    .thumb,
+    .action,
+    .arrow {
+        transition: none;
+    }
+}
