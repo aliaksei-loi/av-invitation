@@ -155,7 +155,7 @@ export function Lightbox({
                     <a
                         className={styles.action}
                         href={photo.download}
-                        download={`av-${photo.id}.jpg`}
+                        download
                         aria-label="Download"
                     >
                         <Icon name="download" />

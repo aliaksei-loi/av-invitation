@@ -1,2 +1,5 @@
 .next
 pnpm-lock.yaml
+app/(payload)
+migrations
+payload-types.ts

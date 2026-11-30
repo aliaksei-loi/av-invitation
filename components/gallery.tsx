@@ -2,29 +2,18 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
-import { albums, photos } from '@/lib/photos'
+import type { Album, Photo } from '@/lib/photos'
 
 import styles from './gallery.module.css'
 import { Lightbox, thumbnailSizes } from './lightbox'
 
-const ordered = albums.flatMap((album) =>
-    photos.filter((photo) => photo.album === album.id)
-)
+const galleryUrl = (photo?: Photo) =>
+    photo ? `/gallery?photo=${photo.id}` : '/gallery'
 
-const sections = albums.map((album) => ({
-    album,
-    items: ordered
-        .map((photo, index) => ({ photo, index }))
-        .filter(({ photo }) => photo.album === album.id),
-}))
-
-const galleryUrl = (index: number | null) =>
-    index === null ? '/gallery' : `/gallery?photo=${ordered[index].id}`
-
-const indexOf = (id: string | null) => {
+const indexIn = (ordered: Photo[], id: string | null) => {
     const index = ordered.findIndex((photo) => photo.id === id)
     return index === -1 ? null : index
 }
@@ -62,11 +51,26 @@ const morphToTile = (tile: Tile, update: () => void) => {
 }
 
 type GalleryProps = {
+    albums: Album[]
+    photos: Photo[]
     initialPhoto: string | null
 }
 
-export function Gallery({ initialPhoto }: GalleryProps) {
-    const [active, setActive] = useState(() => indexOf(initialPhoto))
+export function Gallery({ albums, photos, initialPhoto }: GalleryProps) {
+    const ordered = useMemo(
+        () =>
+            albums.flatMap((album) =>
+                photos.filter((photo) => photo.album === album.id)
+            ),
+        [albums, photos]
+    )
+    const sections = albums.map((album) => ({
+        album,
+        items: ordered
+            .map((photo, index) => ({ photo, index }))
+            .filter(({ photo }) => photo.album === album.id),
+    }))
+    const [active, setActive] = useState(() => indexIn(ordered, initialPhoto))
     const [autoplay, setAutoplay] = useState(false)
     const tiles = useRef<Tile[]>([])
     const activeNow = useRef(active)
@@ -78,7 +82,8 @@ export function Gallery({ initialPhoto }: GalleryProps) {
 
     useEffect(() => {
         const syncWithUrl = () => {
-            const next = indexOf(
+            const next = indexIn(
+                ordered,
                 new URLSearchParams(location.search).get('photo')
             )
             const current = activeNow.current
@@ -94,14 +99,14 @@ export function Gallery({ initialPhoto }: GalleryProps) {
 
         window.addEventListener('popstate', syncWithUrl)
         return () => window.removeEventListener('popstate', syncWithUrl)
-    }, [])
+    }, [ordered])
 
     const open = (index: number, play = false) => {
         morphFromTile(tiles.current[index], () => {
             setAutoplay(play)
             setActive(index)
         })
-        window.history.pushState(null, '', galleryUrl(index))
+        window.history.pushState(null, '', galleryUrl(ordered[index]))
         pushedEntry.current = true
     }
 
@@ -111,13 +116,13 @@ export function Gallery({ initialPhoto }: GalleryProps) {
             window.history.back()
             return
         }
-        window.history.replaceState(null, '', galleryUrl(null))
+        window.history.replaceState(null, '', galleryUrl())
         morphToTile(tiles.current[active], () => setActive(null))
     }
 
     const show = (index: number) => {
         withTransition(() => setActive(index))
-        window.history.replaceState(null, '', galleryUrl(index))
+        window.history.replaceState(null, '', galleryUrl(ordered[index]))
     }
 
     return (

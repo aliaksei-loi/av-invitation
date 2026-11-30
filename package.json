@@ -8,23 +8,31 @@
     },
     "scripts": {
         "dev": "next dev",
-        "build": "next build",
+        "build": "payload migrate && next build",
         "start": "next start",
         "lint": "eslint .",
         "typecheck": "next typegen && tsc --noEmit",
-        "format": "prettier --write ."
+        "format": "prettier --write .",
+        "payload": "payload"
     },
     "dependencies": {
-        "next": "16.4.3",
+        "@payloadcms/db-postgres": "3.94.2",
+        "@payloadcms/next": "3.94.2",
+        "@payloadcms/storage-vercel-blob": "3.94.2",
+        "@payloadcms/ui": "3.94.2",
+        "graphql": "^16.15.0",
+        "next": "16.4.6",
+        "payload": "3.94.2",
         "react": "19.3.1",
-        "react-dom": "19.3.1"
+        "react-dom": "19.3.1",
+        "sharp": "^0.35.6"
     },
     "devDependencies": {
         "@types/node": "^24",
         "@types/react": "^19",
         "@types/react-dom": "^19",
         "eslint": "^9",
-        "eslint-config-next": "16.4.3",
+        "eslint-config-next": "16.4.6",
         "prettier": "^3",
         "typescript": "^5"
     },
@@ -32,5 +40,6 @@
         "ignoredBuiltDependencies": [
             "unrs-resolver"
         ]
-    }
+    },
+    "type": "module"
 }

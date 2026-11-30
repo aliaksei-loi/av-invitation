@@ -4,11 +4,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
-import { photos } from '@/lib/photos'
+import type { Photo } from '@/lib/photos'
 
 import styles from './photo-arch.module.css'
 
-const firstPhoto = 4
+const firstPhoto = 0
 const holdMs = 6000
 
 type Frame = {
@@ -21,7 +21,11 @@ const takeLeastRecent = (queue: number[]) => {
     return queue.splice(pick, 1)[0]
 }
 
-export function PhotoArch() {
+type PhotoArchProps = {
+    photos: Photo[]
+}
+
+export function PhotoArch({ photos }: PhotoArchProps) {
     const [frames, setFrames] = useState<Frame[]>([
         { photo: firstPhoto, loaded: false },
     ])
