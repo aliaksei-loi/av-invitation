@@ -8,6 +8,14 @@
     padding: clamp(2.5rem, 8vh, 6rem) 1.25rem;
 }
 
+.family {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    width: min(100%, 60rem);
+}
+
 .monogram {
     --shift: 0.6em;
     display: flex;
@@ -86,5 +94,23 @@
     .a,
     .v {
         animation: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .main {
+        flex-direction: row;
+        gap: clamp(3.5rem, 7vw, 7rem);
+        padding: clamp(1.5rem, 5vh, 4rem) clamp(2.5rem, 5vw, 5rem);
+    }
+
+    .family {
+        align-items: flex-start;
+        gap: 1.75rem;
+        width: min(100%, 36rem);
+    }
+
+    .monogram {
+        font-size: 6.5rem;
     }
 }
