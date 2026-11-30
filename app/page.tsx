@@ -1,4 +1,3 @@
-import { BackgroundMusic } from '@/components/background-music'
 import { PhotoArch } from '@/components/photo-arch'
 import { Timers } from '@/components/timers'
 import { milestones } from '@/lib/milestones'
@@ -20,7 +19,6 @@ export default function Home() {
                 </h1>
                 <Timers milestones={milestones} />
             </div>
-            <BackgroundMusic />
         </main>
     )
 }

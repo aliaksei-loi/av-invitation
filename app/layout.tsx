@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import { Fraunces, Playfair_Display } from 'next/font/google'
 
+import { BackgroundMusic } from '@/components/background-music'
+
 import './globals.css'
 
 const fraunces = Fraunces({
@@ -33,7 +35,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html lang="en" className={`${fraunces.variable} ${playfair.variable}`}>
-            <body>{children}</body>
+            <body>
+                {children}
+                <BackgroundMusic />
+            </body>
         </html>
     )
 }
