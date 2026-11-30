@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Playfair+Display&display=swap');
+
+@layer payload {
+    :root {
+        --av-paper: #f8f6fb;
+        --av-ink: #4b4651;
+        --av-night: #221f27;
+        --av-lavender: #b9b2cb;
+        --av-blush: #faced2;
+        --av-mint: #cadfcf;
+        --av-rose: #ffa6b2;
+        --av-peach: #eeb18f;
+
+        --color-base-0: var(--av-paper);
+        --color-base-50: color-mix(in oklab, var(--av-ink) 6%, var(--av-paper));
+        --color-base-100: color-mix(in oklab, var(--av-ink) 12%, var(--av-paper));
+        --color-base-150: color-mix(in oklab, var(--av-ink) 19%, var(--av-paper));
+        --color-base-200: color-mix(in oklab, var(--av-ink) 25%, var(--av-paper));
+        --color-base-250: color-mix(in oklab, var(--av-ink) 31%, var(--av-paper));
+        --color-base-300: color-mix(in oklab, var(--av-ink) 37%, var(--av-paper));
+        --color-base-350: color-mix(in oklab, var(--av-ink) 44%, var(--av-paper));
+        --color-base-400: color-mix(in oklab, var(--av-ink) 50%, var(--av-paper));
+        --color-base-450: color-mix(in oklab, var(--av-ink) 56%, var(--av-paper));
+        --color-base-500: color-mix(in oklab, var(--av-ink) 62%, var(--av-paper));
+        --color-base-550: color-mix(in oklab, var(--av-ink) 69%, var(--av-paper));
+        --color-base-600: color-mix(in oklab, var(--av-ink) 75%, var(--av-paper));
+        --color-base-650: color-mix(in oklab, var(--av-ink) 81%, var(--av-paper));
+        --color-base-700: color-mix(in oklab, var(--av-ink) 87%, var(--av-paper));
+        --color-base-750: color-mix(in oklab, var(--av-ink) 94%, var(--av-paper));
+        --color-base-800: var(--av-ink);
+        --color-base-850: color-mix(in oklab, var(--av-night) 25%, var(--av-ink));
+        --color-base-900: color-mix(in oklab, var(--av-night) 50%, var(--av-ink));
+        --color-base-950: color-mix(in oklab, var(--av-night) 75%, var(--av-ink));
+        --color-base-1000: var(--av-night);
+
+        --theme-bg: color-mix(in oklab, var(--av-lavender) 38%, var(--av-paper));
+        --theme-input-bg: var(--av-paper);
+        --theme-text: var(--av-ink);
+
+        --font-body: 'Fraunces', Georgia, serif;
+        --font-serif: 'Fraunces', Georgia, serif;
+
+        --style-radius-s: 6px;
+        --style-radius-m: 10px;
+        --style-radius-l: 16px;
+    }
+
+    body {
+        font-variation-settings: 'SOFT' 40;
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 400;
+        letter-spacing: 0;
+    }
+
+    .btn {
+        border-radius: 999px;
+    }
+
+    .template-minimal {
+        background-color: var(--av-lavender);
+        animation: av-tide 72s linear infinite;
+    }
+
+    .template-minimal .template-minimal__wrap {
+        padding: 2.5rem 2rem;
+        border-radius: 1.5rem;
+        background: color-mix(in oklab, var(--av-paper) 70%, transparent);
+    }
+
+    .av-logo {
+        display: grid;
+        justify-items: center;
+        gap: 0.4rem;
+        color: var(--av-ink);
+    }
+
+    .av-logo__mark {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 5rem;
+        line-height: 1;
+    }
+
+    .av-logo__caption {
+        font-size: 1rem;
+        color: color-mix(in oklab, var(--av-ink) 68%, transparent);
+    }
+
+    .av-icon {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.35rem;
+        line-height: 1;
+        white-space: nowrap;
+        color: var(--av-ink);
+    }
+
+    .step-nav__home,
+    .step-nav__home > span,
+    .step-nav__home .av-icon {
+        width: auto;
+        overflow: visible;
+    }
+
+    @keyframes av-tide {
+        0%,
+        14% {
+            background-color: var(--av-lavender);
+        }
+
+        17%,
+        31% {
+            background-color: var(--av-blush);
+        }
+
+        34%,
+        48% {
+            background-color: var(--av-mint);
+        }
+
+        51%,
+        65% {
+            background-color: var(--av-rose);
+        }
+
+        68%,
+        82% {
+            background-color: var(--av-peach);
+        }
+
+        85%,
+        100% {
+            background-color: var(--av-lavender);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .template-minimal {
+            animation: none;
+        }
+    }
+}
